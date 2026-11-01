@@ -1,6 +1,6 @@
 {
 	"name": "wikiplus-highlight",
-	"version": "3.6.0",
+	"version": "3.6.1",
 	"description": "A plugin for the MediaWiki front-end add-on \"Wikiplus\"",
 	"keywords": [
 		"mediawiki",
@@ -22,7 +22,7 @@
 		"url": "git+https://github.com/bhsd-harry/Wikiplus-highlight.git"
 	},
 	"scripts": {
-		"prepublishOnly": "npm run build",
+		"prepublishOnly": "npm run build && gsed -i '/\\/\\/# sourceMappingURL=/d' dist/main.min.js",
 		"lint:ts": "tsc --noEmit && oxlint && eslint --cache .",
 		"lint:css": "stylelint --cache *.css",
 		"lint:md": "myMarkdownlint",
@@ -33,20 +33,20 @@
 		"build": "tsc && npm run bundle && eslint --no-config-lookup -c eslint.dist.mjs dist/*.min.js"
 	},
 	"devDependencies": {
-		"@bhsd/browser": "^2.2.0",
+		"@bhsd/browser": "^2.3.0",
 		"@bhsd/code-standard": "^5.1.0",
-		"@bhsd/codemirror-mediawiki": "^4.8.0",
+		"@bhsd/codemirror-mediawiki": "^4.8.1",
 		"@bhsd/test-util": "^3.3.0",
-		"@oxlint/migrate": "^1.89.0",
+		"@oxlint/migrate": "^1.90.0",
 		"@types/jquery": "^3.5.34",
 		"@types/oojs-ui": "^0.50.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"monaco-editor": "^0.57.0",
-		"oxlint": "^1.89.0",
+		"oxlint": "^1.90.0",
 		"stylelint": "^17.16.0",
 		"types-mediawiki": "^2.1.0",
 		"typescript": "^6.0.3",
-		"wikiparser-node": "^1.48.1"
+		"wikiparser-node": "^2.1.0"
 	}
 }

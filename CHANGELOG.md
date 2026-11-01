@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 3.6.1
+
+*2026-11-08*
+
+**Fixed**
+
+- Console warning due to missing source map
+
 ## 3.6.0
 
 *2026-10-08*
