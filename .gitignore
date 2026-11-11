@@ -2,5 +2,6 @@
 dist/
 /build
 /package-lock.json
-.eslintcache
-.stylelintcache
+/.eslintcache
+/.stylelintcache
+/.coderabbit.yaml

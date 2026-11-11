@@ -4,6 +4,7 @@
 	],
 	"compilerOptions": {
 		"types": [
+			"node",
 			"oojs-ui"
 		],
 		"target": "ES2019",

@@ -29,24 +29,25 @@
 		"lint": "npm run lint:ts && npm run lint:css && npm run lint:md",
 		"migrate": "oxlint-migrate eslint.config.mjs",
 		"test": "tsc -p test/tsconfig.json && testUtil --require=./test/dist/require.js test/dist/*.test.js",
-		"bundle": "node build.cjs",
-		"build": "tsc && npm run bundle && eslint --no-config-lookup -c eslint.dist.mjs dist/*.min.js"
+		"bundle": "node build.cjs && npm run size",
+		"build": "tsc && npm run bundle && eslint --no-config-lookup -c eslint.dist.mjs dist/*.min.js",
+		"size": "mySize dist/main.min.js 1"
 	},
 	"devDependencies": {
-		"@bhsd/browser": "^2.3.0",
-		"@bhsd/code-standard": "^5.1.0",
-		"@bhsd/codemirror-mediawiki": "^4.8.1",
-		"@bhsd/test-util": "^3.3.0",
-		"@oxlint/migrate": "^1.90.0",
+		"@bhsd/browser": "^2.3.1",
+		"@bhsd/code-standard": "^5.2.0",
+		"@bhsd/codemirror-mediawiki": "^4.8.2",
+		"@bhsd/test-util": "^3.4.0",
+		"@oxlint/migrate": "^1.94.0",
 		"@types/jquery": "^3.5.34",
 		"@types/oojs-ui": "^0.50.0",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.14.0",
+		"eslint": "^10.16.0",
 		"monaco-editor": "^0.57.0",
-		"oxlint": "^1.90.0",
-		"stylelint": "^17.16.0",
+		"oxlint": "^1.94.0",
+		"stylelint": "^18.1.0",
 		"types-mediawiki": "^2.1.0",
 		"typescript": "^6.0.3",
-		"wikiparser-node": "^2.1.0"
+		"wikiparser-node": "^2.2.1"
 	}
 }
