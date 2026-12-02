@@ -7,12 +7,11 @@
 			"node",
 			"oojs-ui"
 		],
-		"target": "ES2019",
+		"target": "ES2024",
 		"module": "CommonJS",
 		"declaration": true,
 		"rootDir": "src",
 		"outDir": "dist",
-		"alwaysStrict": true,
 		"exactOptionalPropertyTypes": true,
 		"noImplicitAny": true,
 		"noImplicitOverride": true,

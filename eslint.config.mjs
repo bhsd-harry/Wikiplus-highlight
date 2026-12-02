@@ -1,4 +1,4 @@
-import config, {browser, getOxlintConfig} from '@bhsd/code-standard';
+import config, {browser, reDoS, getOxlintConfig} from '@bhsd/code-standard';
 const {
 	rules: {'no-underscore-dangle': [, opt]},
 } = config.find(({files, rules}) => !files && rules?.['no-underscore-dangle']?.[1]);
@@ -8,6 +8,7 @@ opt.allow = [
 ];
 const oxlintConfig = getOxlintConfig([
 	...config,
+	...reDoS,
 	browser,
 ]);
 

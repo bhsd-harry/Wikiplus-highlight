@@ -43,14 +43,28 @@ const getModeFromTitle = (
 /**
  * 根据页面内容获取语言模型
  * @param value 页面内容
+ * @param page wgPageName
+ * @param contentModel wgPageContentModel
  */
-export const getModeFromValue = async (value: string): Promise<[string, (CodeMirrorOptions | undefined)?]> => {
+export const getModeFromValue = async (
+	value: string,
+	page?: string,
+	contentModel?: string,
+): Promise<[string, (CodeMirrorOptions | undefined)?]> => {
 	const {
 		wgPageName: pageName,
 		wgNamespaceNumber: nsid,
 		wgPageContentModel: contentmodel,
 		wgArticleId: id,
 	} = mw.config.get();
+	if (page) {
+		await mw.loader.using('mediawiki.Title');
+		if (contentModel) {
+			return [contentModel, {page, ns: mw.Title.newFromText(page)?.getNamespaceId()}];
+		}
+		const [mode, ns] = getModeFromTitle(page, pageName, nsid, contentmodel, id);
+		return [mode, {ns, page}];
+	}
 	let WikiplusPages;
 	if (typeof _WikiplusPages === 'object' && isGlobal('_WikiplusPages')) {
 		WikiplusPages = _WikiplusPages;
@@ -107,11 +121,18 @@ const submit = /** 提交编辑 */ (): true => {
  * 渲染编辑器
  * @param target 目标编辑框
  * @param setting 是否是Wikiplus设置（使用json语法）
+ * @param page wgPageName
+ * @param contentModel wgPageContentModel
  */
-export const renderEditor = async (target: HTMLTextAreaElement, setting: boolean): Promise<void> => {
+export const renderEditor = async (
+	target: HTMLTextAreaElement,
+	setting: boolean,
+	page?: string,
+	contentModel?: string,
+): Promise<void> => {
 	const cm = await CodeMirror6.fromTextArea(
 		target,
-		...setting ? ['json'] satisfies [string] : await getModeFromValue(target.value),
+		...setting ? ['json'] satisfies [string] : await getModeFromValue(target.value, page, contentModel),
 	);
 	(cm.view?.dom ?? cm.editor!.getDomNode()!).id = 'Wikiplus-CodeMirror';
 

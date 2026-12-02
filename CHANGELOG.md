@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 3.7.0
+
+*2026-12-10*
+
+**Added**
+
+- When using the latest version of [Wikiplus](https://www.npmjs.com/package/wikiplus-core), the page information is now retrieved from fired [`mw.hook`](https://www.mediawiki.org/wiki/ResourceLoader/Core_modules#mw.hook)
+
 ## 3.6.1
 
 *2026-11-08*
